@@ -1,0 +1,4 @@
+sharp loop k/coth(pi)=0.9990: not crossed; at the end t*k/a = -0.9977831950 (the barrier is -1)
+sharp loop k/coth(pi)=1.0000: not crossed; at the end t*k/a = -1.0000000000 (the barrier is -1)
+sharp loop k/coth(pi)=1.0010: reached at fraction 0.886281
+random loops: 300 trials, failures 0, latest reach fraction 0.7390

@@ -1,0 +1,622 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\conv}{conv}
+
+\title[Selections through a prescribed point of centred segments]{The sharp Lipschitz constant for selections
+through a prescribed point of centred segments}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We determine the sharp constant factor for Lipschitz selections through a prescribed point for maps whose values are
+segments with a common midpoint. If such a map on a convex subset of a Euclidean space is $L$-Lipschitz for the
+Hausdorff distance, and the prescribed point lies at $\alpha$ times the half-length of its segment from the
+midpoint, there is a selection through it with Lipschitz constant at most $\alpha L\coth\pi$, and the factor $\coth\pi=1.0037418\dots$ cannot be lowered, already for maps from the plane to segments in the plane.
+When the domain or the target is one-dimensional the sharp factor is $1$. The upper bound reduces, by Helly's
+theorem on the line, to moving an endpoint around closed polygons; a polygon on which the endpoint comes back
+reversed winds around a point where the segment degenerates, and a scalar transport along it shows that this
+costs exactly the factor $\coth\pi$. The lower bound is one explicit loop and a one-variable energy minimisation.
+\end{abstract}
+
+\subjclass[2020]{Primary 54C65; Secondary 26A16, 52A20}
+\keywords{Lipschitz selection, set-valued map, Hausdorff distance, prescribed value, centred segment}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{selection} of a set-valued map $F$ is a single-valued map $S$ with $S(x)\in F(x)$ for every $x$. When $F$
+takes compact convex values in $\R^n$ and is Lipschitz for the Hausdorff distance $\dH$, the question how small the
+Lipschitz constant of a selection can be, compared with that of $F$, has a long history. On an interval of the real
+line one loses nothing: Chistyakov~\cite{Chistyakov1998} constructed selections of maps of bounded variation of one
+real variable, and the metric selections described by Baier and Farkhi~\cite{BaierFarkhi2013} have the same
+Lipschitz constant as $F$ and pass through every point of its graph. For domains of higher dimension a loss is
+unavoidable in general, and the existence of Lipschitz selections is governed by the finiteness principles of
+Fefferman and Shvartsman~\cite{FeffermanShvartsman2018}; for values in the plane Shvartsman~\cite{Shvartsman2023}
+gives explicit criteria. Selections through a prescribed point of the graph were studied on a star of planar rays
+in~\cite{FourRays} and, for maps of one variable driven by a Stieltjes clock, by \.{I}lter, Duru and
+Koca~\cite{IlterDuruKoca2026}. A centred segment map is also a two-valued map in the sense of Almgren, and a choice
+of one endpoint at each point is a selection in the sense of De Lellis and
+Spadaro~\cite[Definition~1.1]{DeLellisSpadaro2011}. Almgren's distance between unordered pairs is larger than the
+Hausdorff distance between the segments they span (Section~\ref{sec:remarks}), so the Lipschitz hypotheses differ.
+On an interval such endpoint selections exist with $|Df_i|\le|Df|$ in their
+normalisation~\cite[Proposition~1.2]{DeLellisSpadaro2011}, while the map $z\mapsto[\![\zeta]\!]+[\![-\zeta]\!]$,
+$\zeta^2=z$, on the unit circle has no continuous endpoint selection~\cite[after Remark~1.3]{DeLellisSpadaro2011}. The selections in this paper may pass through
+interior points of the segments, and Theorem~\ref{thm:main} measures what that costs.
+
+This paper treats the simplest family of values for which the domain dimension matters: segments that share a
+midpoint. We prove that for such maps on a convex domain a selection through a prescribed endpoint can always be
+chosen with Lipschitz constant at most $\coth\pi$ times that of the map, and that for some maps no smaller factor
+works. Throughout, $D$ is a nonempty convex subset of a finite-dimensional Euclidean space $E$, and $V$ is a
+Euclidean space. All norms are Euclidean and written $|\cdot|$. A \emph{centred segment map} with midpoint $m\in V$
+is a map $F$ from $D$ to the compact segments of $V$ of the form
+\begin{equation}\label{eq:centred}
+F(x)=[\,m-v(x),\,m+v(x)\,],\qquad x\in D,
+\end{equation}
+where the vector $v(x)$ is determined up to sign; singletons ($v(x)=0$) are allowed. We write
+\[
+a(x)=|v(x)|
+\]
+for the \emph{half-length} of $F(x)$ and call $m\pm v(x)$ its \emph{endpoints}. For compact sets $A,B\subset V$ the Hausdorff
+distance is
+\[
+\dH(A,B)=\max\Bigl\{\sup_{y\in A}\operatorname{dist}(y,B),\ \sup_{y'\in B}\operatorname{dist}(y',A)\Bigr\},
+\]
+and the map $F$ is \emph{$L$-Lipschitz} if $\dH(F(x),F(y))\le L|x-y|$ for all $x,y\in D$. For a point
+$p\in D$ and a point $b\in F(p)$ we put
+\[
+\alpha=\frac{|b-m|}{a(p)}\in[0,1]\qquad(\alpha=0\ \text{if}\ a(p)=0),
+\]
+so $\alpha=1$ when $b$ is an endpoint and $\alpha=0$ when $b=m$.
+
+\begin{theorem}\label{thm:main}
+Let $F$ be an $L$-Lipschitz centred segment map on a convex set $D$, let $p\in D$ and $b\in F(p)$, and let
+$\alpha=|b-m|/a(p)$. Then $F$ has a selection $S$ with $S(p)=b$ and
+\[
+\Lip(S)\le \alpha L\coth\pi .
+\]
+The factor $\coth\pi$ is optimal: there is a $1$-Lipschitz centred segment map $F$ from the closed unit disk of
+$\R^2$ to segments of $\R^2$ and a point $p$ such that, for every $\alpha\in(0,1]$ and every $b\in F(p)$ with
+ratio $\alpha$, every selection of $F$ through $b$ has Lipschitz constant at least $\alpha\coth\pi$.
+\end{theorem}
+
+In words: one can always pass through a prescribed point of the graph while paying at most the factor
+$\coth\pi$ over the map itself, and no smaller factor works for all maps. Numerically
+$\coth\pi=1.003741873197\dots$, so the loss over the one-dimensional case is less than $0.4$ per cent; the point of
+the theorem is that it is not zero, and that it is exactly $\coth\pi$. Here $\alpha=0$ is trivial
+($S\equiv m$), and so is $L=0$ ($S\equiv b$).
+
+For example, $F(x)=[-x,x]$ on the closed unit disk of $\R^2$ is $1$-Lipschitz, and $S(x)=x$ is a selection
+through the endpoint $e$ of $F(e)$ with constant $1$; there the factor $\coth\pi$ is not needed. The map of
+Section~\ref{sec:lower} agrees with this one on three quarters of the disk and reflects the segments on the last
+quarter, and for it no selection through $e$ has constant below $\coth\pi$.
+
+\begin{theorem}\label{thm:onedim}
+If, in Theorem~\ref{thm:main}, $D$ is contained in a line or $V$ is one-dimensional, then $F$ has a selection
+through $b$ with Lipschitz constant at most $\alpha L$, and the factor $1$ is optimal.
+\end{theorem}
+
+The factor $\coth\pi$ arises as follows. By a Helly-type argument on the line (Section~\ref{sec:walks}) it is
+enough to move the endpoint $b$ continuously around every closed polygon in $D$ through $p$ and bring it back to
+$b$, at speed at most $\coth\pi$ times the speed along the polygon, while staying in the segments. Following one
+endpoint of $F$ along the polygon costs nothing, and it brings back $b$ unless the endpoint comes back as the
+other endpoint. In that case the polygon must wind around a point $z$ of $D$ where $F(z)$ is a single point
+(Section~\ref{sec:loops}), and the selection has to cross from one endpoint to the other through the interior of
+the segments. Section~\ref{sec:transport} shows that a crossing at speed $\coth\pi$ can always be arranged: the
+crossing is governed by a scalar quantity $h=\artanh(t/a)$ that runs over an interval of length at most $2\pi$,
+while the loop, seen from $z$, has to turn through a full circle. Section~\ref{sec:lower} gives a loop on which
+the crossing uses the whole interval.
+
+Theorem~\ref{thm:main} gives the exact factor for one family of values over domains of every dimension. The results
+with a prescribed value in~\cite{IlterDuruKoca2026,FourRays} concern maps of one real variable and maps on a
+star of rays. The paper is organised as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Section & Content\\ \midrule
+\ref{sec:endpoints} & the half-length and the speed of a continued endpoint\\
+\ref{sec:walks} & reduction to transports around closed polygons (Helly's theorem on the line)\\
+\ref{sec:loops} & polygons on which the endpoint reverses wind around a singleton\\
+\ref{sec:transport} & the transport at speed $\coth\pi$\\
+\ref{sec:proofs} & proofs of the upper bounds\\
+\ref{sec:lower} & the extremal map and the lower bound\\
+\ref{sec:remarks} & the metric, the constant, a numerical check, an open question\\
+Appendix~\ref{app:symbols} & table of symbols\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Endpoints and the half-length}\label{sec:endpoints}
+
+Throughout Sections~\ref{sec:endpoints}--\ref{sec:transport} we normalise $m=0$ and $L=1$, by translating the
+target and dividing it by $L$; selections and Lipschitz constants scale accordingly.
+
+For a compact convex set $A\subset V$ write $\sigma_A(e)=\max_{y\in A}\langle y,e\rangle$ for its support function. We
+use the standard identity $\dH(A,B)=\sup_{|e|=1}|\sigma_A(e)-\sigma_B(e)|$ for compact convex $A,B$. For a centred segment
+$F(x)=[-v(x),v(x)]$ one has $\sigma_{F(x)}(e)=|\langle v(x),e\rangle|$.
+
+\begin{lemma}\label{lem:halflength}
+The half-length $a(x)=\dH(F(x),\{0\})$ is $1$-Lipschitz on $D$. If $a(z)=0$ then $a(x)\le|x-z|$.
+\end{lemma}
+
+\begin{proof}
+The identity $a(x)=\dH(F(x),\{0\})$ holds because $0\in F(x)$ and the farthest point of $F(x)$ from $0$ is an
+endpoint. The triangle inequality for $\dH$ gives $|a(x)-a(y)|\le \dH(F(x),F(y))\le|x-y|$. The second statement is
+the first with $y=z$.
+\end{proof}
+
+On the open set $D^+=\{x\in D:\ a(x)>0\}$ the two endpoints $\pm v(x)$ are distinct. Near a point $x_0\in D^+$ they
+can be told apart continuously: put $e_0=v(x_0)/a(x_0)$; for $x$ close to $x_0$ exactly one endpoint has positive
+inner product with $e_0$, by the continuity of $\sigma_{F(x)}$ in $x$. Hence the set of endpoints over $D^+$ is a
+two-sheeted covering space of $D^+$. A path $x(s)$ in $D^+$ together with a choice of endpoint at its start
+determines a unique continuous choice $v(s)\in\{\pm v(x(s))\}$ along the path, which we call the \emph{continued
+endpoint}.
+
+\begin{lemma}\label{lem:speed}
+Let $x\colon[0,\ell]\to D^+$ be a path parametrised by arclength, and let $v(s)$ be a continued endpoint along it.
+Then $v$ is $1$-Lipschitz, that is, $|\dot v(s)|\le 1$ for almost every $s$.
+\end{lemma}
+
+\begin{proof}
+Fix $s_0$ and a unit vector $e$ with $\langle v(s_0),e\rangle>0$. For $s$ near $s_0$ we still have $\langle
+v(s),e\rangle>0$, so $\langle v(s),e\rangle=\sigma_{F(x(s))}(e)$, and therefore $|\langle v(s)-v(s'),e\rangle|\le
+\dH(F(x(s)),F(x(s')))\le|s-s'|$ for $s,s'$ near $s_0$. Applying this to the vectors of a basis close to $v(s_0)$
+shows that $v$ is locally Lipschitz, hence differentiable almost everywhere. At a point of differentiability the
+estimate gives $|\langle\dot v,e\rangle|\le1$ for every unit $e$ with $\langle v,e\rangle\neq0$ (use $-e$ when the
+inner product is negative). These $e$ are dense in the unit sphere, so $|\dot v|\le 1$.
+\end{proof}
+
+\section{From closed polygons to a selection}\label{sec:walks}
+
+Let $k\ge1$. In this section $p\in D$ and $b\in F(p)$ are fixed.
+
+\begin{definition}\label{def:walk}
+A \emph{walk} is a finite sequence $x_0,x_1,\dots,x_n$ of points of $D$. An \emph{output} for it is a sequence
+$y_0,\dots,y_n$ with $y_i\in F(x_i)$, with $y_i=b$ whenever $x_i=p$, and with $|y_i-y_{i-1}|\le k|x_i-x_{i-1}|$ for
+$1\le i\le n$. The walk \emph{passes} if it has an output. A \emph{closed walk at $p$} is a walk with
+$x_0=x_n=p$.
+\end{definition}
+
+\begin{proposition}\label{prop:helly}
+If every closed walk at $p$ passes, then $F$ has a selection $S$ with $S(p)=b$ and $\Lip(S)\le k$.
+\end{proposition}
+
+\begin{proof}
+For a walk $P=(x_0=p,x_1,\dots,x_n=x)$ from $p$ to $x$, let $I_P(x)\subset F(x)$ be the set of last terms $y_n$ of
+outputs of $P$. The set of outputs is compact and convex (it is cut out of $\prod_i F(x_i)$ by convex conditions),
+so $I_P(x)$ is a compact convex subset of the segment $F(x)$, that is, a compact interval. It is nonempty: the walk
+$P$ followed by $P$ in reverse is a closed walk at $p$ and passes, and the term of its output at the turning point
+lies in $I_P(x)$. For the same reason $I_P(x)\cap I_Q(x)\neq\emptyset$ for two walks $P,Q$ from $p$ to $x$: run $P$
+and then $Q$ backwards. Compact intervals of a line that meet pairwise have a common point (Helly's theorem in
+dimension one, together with compactness), so
+\[
+G(x)=\bigcap_P I_P(x)
+\]
+is a nonempty compact interval in $F(x)$. The one-point walk shows $G(p)=\{b\}$.
+
+Let $x,y\in D$ and $u\in G(x)$. For every walk $P$ from $p$ to $y$, the walk $P$ followed by the step to $x$ has an
+output ending at $u$; its second-to-last term lies in $I_P(y)$ and is within $k|x-y|$ of $u$. So every $I_P(y)$
+meets the compact interval $J=F(y)\cap \bar B(u,k|x-y|)$, and the $I_P(y)$ meet one another. By Helly's theorem on
+the line once more, $G(y)\cap J\neq\emptyset$. Exchanging $x$ and $y$ gives $\dH(G(x),G(y))\le k|x-y|$.
+
+Let $S(x)$ be the midpoint of the interval $G(x)$. For a unit vector $e$, $\langle S(x),e\rangle$ is the average of
+$\sigma_{G(x)}(e)$ and $-\sigma_{G(x)}(-e)$, and each of these changes by at most $\dH(G(x),G(y))$ between $x$ and $y$.
+Therefore $|\langle S(x)-S(y),e\rangle|\le k|x-y|$ for every unit $e$, and $\Lip(S)\le k$.
+\end{proof}
+
+Arguments of this type, which pass from finite configurations to a global selection by Helly's theorem, are used by
+Shvartsman~\cite{Shvartsman2002} and are the basis of the finiteness principles of Fefferman and
+Shvartsman~\cite{FeffermanShvartsman2018}.
+
+A closed walk at $p$ that visits $p$ in between splits into closed walks at $p$ that do not, and outputs
+concatenate. For a closed walk $x_0,\dots,x_n$ at $p$, let $\Gamma$ be the closed polygon through its points, of
+length $\ell$, parametrised by arclength $x(s)$, $0\le s\le\ell$, with $x(s_i)=x_i$. Since $D$ is convex,
+$\Gamma\subset D$.
+
+\begin{corollary}\label{cor:transport}
+Suppose that for every closed polygon $x(s)$ through the points of a closed walk at $p$, as just described, there is a continuous $y\colon[0,\ell]\to V$ with
+$y(s)\in F(x(s))$, $y(0)=y(\ell)=b$ and $|y(s)-y(s')|\le k|s-s'|$. Then $F$ has a selection through $b$ with
+Lipschitz constant at most $k$.
+\end{corollary}
+
+\begin{proof}
+Put $y_i=y(s_i)$. Then $|y_i-y_{i-1}|\le k(s_i-s_{i-1})=k|x_i-x_{i-1}|$, since the polygon is straight between
+consecutive points. Apply Proposition~\ref{prop:helly}.
+\end{proof}
+
+We call such a $y$ a \emph{transport of $b$ at speed $k$ around $\Gamma$}.
+
+\section{Loops on which the endpoint reverses}\label{sec:loops}
+
+From now on in Sections~\ref{sec:loops}--\ref{sec:transport} the prescribed point is an endpoint, $b=v(p)$ with
+$a(p)>0$; the general case is reduced to this one in Section~\ref{sec:proofs}. Let $x(s)$, $0\le s\le\ell$, be a
+closed polygon at $p$ parametrised by arclength.
+
+\emph{The polygon meets a singleton.} Suppose $a(x(s))=0$ for some $s$, and let $s_-\le s_+$ be the first and the
+last such $s$. Continue the endpoint $b$ forward along $[0,s_-)$ and the endpoint $b$ backward from $s=\ell$ along
+$(s_+,\ell]$, and put $y=0$ on $[s_-,s_+]$. By Lemma~\ref{lem:speed} and $|v|=a\to0$ at $s_\pm$, this is a
+transport of $b$ at speed $1$.
+
+\emph{The polygon avoids singletons and the endpoint returns.} If the endpoint continued from $b$ along the whole
+polygon comes back as $b$, it is itself a transport of $b$ at speed $1$.
+
+\emph{The polygon avoids singletons and the endpoint reverses.} This is the remaining case: the continued endpoint
+$v(s)$ satisfies $v(\ell)=-b$.
+
+\begin{lemma}\label{lem:zero}
+If the polygon avoids singletons and the continued endpoint reverses, then there is a point $z\in\conv\Gamma$ with
+$a(z)=0$.
+\end{lemma}
+
+\begin{proof}
+The convex hull $C=\conv\Gamma$ lies in $D$. If $a>0$ on $C$, the endpoints form a two-sheeted covering of the
+convex, hence contractible and locally path-connected, set $C$; such a covering is trivial, so the endpoint
+continued around any loop in $C$ returns to itself. This contradicts reversal.
+\end{proof}
+
+The reversing case cannot occur when $\Gamma$ lies in a line, in particular when $D$ does: a closed polygon in a
+line is a segment, so $\Gamma=\conv\Gamma$ and $z$ would lie on $\Gamma$, where $a>0$. So in the reversing case
+$\dim E\ge2$.
+
+Fix such a $z$ and put $r(s)=|x(s)-z|$. Since $\Gamma$ avoids singletons, $z\notin\Gamma$ and $r>0$; by
+Lemma~\ref{lem:halflength}, $a(x(s))\le r(s)$. Let $n(s)=(x(s)-z)/r(s)$, a closed curve on the unit sphere of $E$.
+
+\begin{lemma}\label{lem:hemisphere}
+The spherical length of $n$ is at least $2\pi$.
+\end{lemma}
+
+This is the hemisphere lemma familiar from proofs of Fenchel's theorem~\cite{Fenchel1929} on the total curvature of closed curves; we
+include the short proof.
+
+\begin{proof}
+Suppose the length $\lambda$ is less than $2\pi$. Choose $n_0=n(0)$ and $n_1$ on the curve so that the two arcs
+between them both have length $\lambda/2<\pi$. Every point $n$ of either arc has spherical distances $\beta_0$ to
+$n_0$ and $\beta_1$ to $n_1$ with $\beta_0+\beta_1\le\lambda/2<\pi$, and then
+$\langle n,n_0+n_1\rangle=\cos\beta_0+\cos\beta_1=2\cos\frac{\beta_0+\beta_1}2\cos\frac{\beta_0-\beta_1}2>0$.
+Thus $\langle x(s)-z,c\rangle>0$ for all $s$, with $c=n_0+n_1\ne0$. The open half-space
+$\{x:\langle x-z,c\rangle>0\}$ contains $\Gamma$, hence $\conv\Gamma$, but not $z$; this contradicts
+$z\in\conv\Gamma$.
+\end{proof}
+
+\section{The transport}\label{sec:transport}
+
+\begin{proposition}\label{prop:transport}
+Let $k=\coth\pi$. Around every closed polygon at $p$ there is a transport of the endpoint $b$ at speed $k$.
+\end{proposition}
+
+\begin{proof}
+The point $b$ is carried around the loop as a scalar multiple $kt\,u$ of the direction $u$ of the continued
+endpoint, with $t$ decreasing as fast as the speed bound allows. If $t$ reaches $-a/k$, the carried point has become
+the opposite endpoint, which returns to $b$ at the end of the loop. If it never does, a change of parameter turns the
+loop into a curve on the unit sphere of length less than $2\pi$, which Lemma~\ref{lem:hemisphere} rules out.
+
+By Section~\ref{sec:loops} only the reversing case remains. Write $a(s)=a(x(s))$, which is $1$-Lipschitz and
+bounded below by a positive constant on $[0,\ell]$, and write the continued endpoint as $v(s)=a(s)u(s)$ with
+$|u(s)|=1$. Since $|\dot v|^2=\dot a^2+a^2|\dot u|^2\le1$ by Lemma~\ref{lem:speed},
+\begin{equation}\label{eq:udot}
+|\dot u|^2\le\frac{1-\dot a^2}{a^2}\qquad\text{a.e.}
+\end{equation}
+We look for the transport in the form $y(s)=k\,t(s)\,u(s)$ with a scalar $t$. Then $y(s)\in F(x(s))$ exactly when
+$|t|\le a/k$. Let $t$ solve
+\begin{equation}\label{eq:ode}
+\dot t=-\sqrt{1-(t/a)^2\,(1-\dot a^2)},\qquad t(0)=a(0)/k,
+\end{equation}
+as long as $t>-a/k$. (Replacing $t/a$ by its clipping to $[-1/k,1/k]$ makes the right-hand side bounded,
+measurable in $s$ and uniformly Lipschitz in $t$, since the expression under the root is at least $1-k^{-2}>0$, so
+the Carath\'eodory solution exists and is unique.) At the upper barrier $t=a/k$ the right-hand side equals
+$-\sqrt{1-k^{-2}+k^{-2}\dot a^2}<-|\dot a|/k\le\dot a/k$, so $t\le a/k$ is preserved: if $t>a/k$ at some $s$, let
+$s'<s$ be the last time with $t=a/k$; on $(s',s]$ the clipped equation gives $\dot t=-\sqrt{1-k^{-2}+k^{-2}\dot
+a^2}<\dot a/k$ almost everywhere, so $t-a/k$ decreases there from $0$, which is a contradiction. By~\eqref{eq:udot},
+\[
+\frac{|\dot y|^2}{k^2}=\dot t^2+t^2|\dot u|^2\le 1-\frac{t^2}{a^2}(1-\dot a^2)+\frac{t^2}{a^2}(1-\dot a^2)=1 .
+\]
+If $t$ reaches the lower barrier $-a/k$ at some $s_1\le\ell$, then $y(s_1)=-v(s_1)$; continuing with $y=-v$ on
+$[s_1,\ell]$ gives a transport at speed $k$ (Lemma~\ref{lem:speed}) ending at $-v(\ell)=b$. It remains to show that
+the lower barrier is reached.
+
+Suppose not, so $-1/k<t/a\le1/k$ on $[0,\ell]$. Put $H=\artanh(1/k)$; note $H=\pi$, since $1/k=\tanh\pi$. Define
+\[
+h=\artanh(t/a)\in(-H,H],\qquad P=a\,t .
+\]
+Equation~\eqref{eq:ode} reads $a^2\dot t^2-t^2\dot a^2=a^2-t^2>0$, so $a|\dot t|>|t\,\dot a|$; as $\dot t<0$ both
+$a\dot t-t\dot a$ and $a\dot t+t\dot a$ are negative. Since $\dot h=(a\dot t-t\dot a)/(a^2-t^2)$ and $\dot P=a\dot
+t+t\dot a$,
+\[
+\dot h\,\dot P=\frac{a^2\dot t^2-t^2\dot a^2}{a^2-t^2}=1,\qquad \dot h<0 .
+\]
+Both derivatives are bounded, so by this identity both are bounded away from zero, and $h$ is a bi-Lipschitz
+reparametrisation of the loop, decreasing from $H$ at $s=0$ to some $h_1\in(-H,H)$ at $s=\ell$. Use $h$ as the
+parameter, traversing the loop backwards, and write primes for derivatives in $h$. Since $|dx/ds|=1$,
+\[
+|x'|=\Big|\frac{ds}{dh}\Big|=\frac1{|\dot h|}=|\dot P|,\qquad P'=\frac{\dot P}{\dot h}=\dot P^{\,2}=|x'|^2,
+\qquad P=a^2\tanh h .
+\]
+Write $x-z=r\,n$, put $q=r'/r$ and $W=P/r^2$. Splitting $x'=r'n+rn'$ into orthogonal parts gives
+$|x'|^2=r'^2+r^2|n'|^2$, hence
+\begin{equation}\label{eq:identity}
+|n'|^2=\frac{P'}{r^2}-q^2=W'+2qW-q^2=W'+W^2-(q-W)^2 .
+\end{equation}
+Because $a\le r$, $|W|\le|\tanh h|$. Integrating~\eqref{eq:identity} over $[h_1,H]$,
+\[
+\int_{h_1}^{H}|n'|^2\,dh\le W(H)-W(h_1)+\int_{h_1}^{H}\tanh^2h\,dh
+\le 2\tanh H+\int_{-H}^{H}\tanh^2h\,dh=2H .
+\]
+By the Cauchy--Schwarz inequality the spherical length of $n$ is at most $\sqrt{(H-h_1)\,2H}<2H=2\pi$, which
+contradicts Lemma~\ref{lem:hemisphere}. Hence the lower barrier is reached, and the map $y$ followed by $-v$ is a
+transport of $b$ at speed $k$ around the polygon.
+\end{proof}
+
+\section{Proof of the upper bounds}\label{sec:proofs}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Normalise $m=0$, $L=1$. If $\alpha=0$ take $S\equiv0$. Otherwise $a(p)>0$ and $b=\alpha b_0$ with $b_0$ an endpoint
+of $F(p)$. Proposition~\ref{prop:transport} and Corollary~\ref{cor:transport} give a selection $S_0$ with
+$S_0(p)=b_0$ and $\Lip(S_0)\le\coth\pi$. Every $F(x)$ is a segment centred at $0$, so $S=\alpha S_0$ is again a
+selection; it passes through $b$ and $\Lip(S)\le\alpha\coth\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:onedim}]
+Normalise $m=0$, $L=1$, and assume $\alpha>0$, so $b=\alpha b_0$ with $b_0$ an endpoint of $F(p)$.
+
+If $V$ is one-dimensional, identify it with $\R$ so that $b_0>0$, and put $S(x)=\alpha a(x)$. This is a selection
+through $b$, and it is $\alpha$-Lipschitz by Lemma~\ref{lem:halflength}.
+
+If $D$ is contained in a line, then $D$ is an interval. Let $J$ be the component of $D^+$ containing $p$, a
+relatively open interval. Over $J$ the endpoint covering is trivial; let $e(x)$ be the continuous endpoint on $J$
+with $e(p)=b_0$, and put $S=\alpha e$ on $J$ and $S=0$ on $D\setminus J$. By Lemma~\ref{lem:speed},
+$|S(x)-S(y)|\le\alpha|x-y|$ for $x,y\in J$. If $x\in J$ and $y\notin J$, there is a point $z$ between them with
+$a(z)=0$, and $|S(x)-S(y)|\le\alpha a(x)\le\alpha|x-z|\le\alpha|x-y|$ by Lemma~\ref{lem:halflength}. If neither
+lies in $J$, $S(x)=S(y)=0$.
+
+For optimality take $D=[0,1]$, $V=\R$, $F(x)=[-x,x]$, $p=1$ and $b=\alpha$: every selection has $S(0)=0$, so
+$|S(1)-S(0)|=\alpha$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+Let $H=\pi$, $R=1/\cosh H$, and write $u_\theta=(\cos\theta,\sin\theta)$ and $e=u_0=(1,0)$. Let $D$ be the closed
+unit disk of $\R^2$. Define $\varphi\colon[0,2\pi]\to\R$ by
+\[
+\varphi(\theta)=\theta\ \ (0\le\theta\le 3\pi/2),\qquad \varphi(\theta)=3\pi-\theta\ \ (3\pi/2\le\theta\le2\pi),
+\]
+put $\omega(\theta)=u_{\varphi(\theta)}$, and define the centred segment map
+\[
+F(r u_\theta)=[-r\,\omega(\theta),\,r\,\omega(\theta)],\qquad 0\le r\le1,\ 0\le\theta\le2\pi .
+\]
+This is well defined: at $\theta=2\pi$ we have $\omega(2\pi)=u_\pi=-e=-\omega(0)$, which gives the same segment as
+$\theta=0$, and at $r=0$ the segment is $\{0\}$. The half-length is $a(x)=|x|$.
+
+\begin{lemma}\label{lem:spiralF}
+$F$ is $1$-Lipschitz for $\dH$.
+\end{lemma}
+
+\begin{proof}
+For vectors $w,w'$ one has $\dH([-w,w],[-w',w'])\le\min\{|w-w'|,|w+w'|\}$, since each endpoint of one segment is
+within that distance of an endpoint of the other. On the closed sector $\Sigma_1=\{ru_\theta:0\le\theta\le3\pi/2\}$
+we have $F(x)=[-x,x]$, and on $\Sigma_2=\{ru_\theta:3\pi/2\le\theta\le2\pi\}$ we have $\omega(\theta)=(-\cos\theta,
+\sin\theta)$, so $F(x)=[-Mx,Mx]$ with $M(\xi,\eta)=(-\xi,\eta)$ orthogonal. Hence $\dH(F(x),F(y))\le|x-y|$ whenever
+$x,y$ lie in the same sector. The two formulas agree on the common boundary rays ($M$ fixes the ray $\theta=3\pi/2$
+and reverses $e$). A chord $[x,y]$ of the disk either lies in one sector or meets the two boundary rays in at most two
+points, which divide it into pieces each contained in one sector; the triangle inequality along the chord gives
+$\dH(F(x),F(y))\le|x-y|$.
+\end{proof}
+
+Take $p=e$, so $F(p)=[-e,e]$ and $a(p)=1$, and $b=\alpha e$ with $0<\alpha\le1$. The case $b=-\alpha e$ follows by
+replacing $S$ with $-S$, which is again a selection because the segments are centred at $0$.
+
+\begin{proposition}\label{prop:lower}
+Every selection $S$ of $F$ with $S(e)=\alpha e$ has $\Lip(S)\ge\alpha\coth\pi$.
+\end{proposition}
+
+\begin{proof}
+Consider the loop
+\[
+\gamma(t)=R\cosh t\;u_{t+H},\qquad -H\le t\le H .
+\]
+It lies in $D$ because $R\cosh t\le1$, and $\gamma(-H)=\gamma(H)=e$. Its angle $t+H$ increases from $0$ to $2\pi$.
+Let $\psi(t)=\varphi(t+H)$ and $\hat\omega(t)=u_{\psi(t)}$; this is continuous on $[-H,H]$, $|\hat\omega'|=1$ almost
+everywhere, $\hat\omega(-H)=e$ and $\hat\omega(H)=-e$. Since $S(\gamma(t))\in F(\gamma(t))$, we can write
+$S(\gamma(t))=\beta(t)\hat\omega(t)$ with $\beta=\langle S\circ\gamma,\hat\omega\rangle$ Lipschitz, and
+$\beta(-H)=\alpha$, $\beta(H)=-\alpha$ (because $S(\gamma(H))=\alpha e=-\alpha\hat\omega(H)$). As
+$\hat\omega'\perp\hat\omega$,
+\[
+\Big|\frac{d}{dt}S(\gamma(t))\Big|^2=\beta'^2+\beta^2,\qquad |\gamma'(t)|^2=R^2(\sinh^2t+\cosh^2t)=R^2\cosh 2t .
+\]
+If $\Lip(S)=K$, then $|\frac{d}{dt}S(\gamma)|\le K|\gamma'|$ almost everywhere, and integrating,
+\begin{equation}\label{eq:energy}
+\int_{-H}^{H}(\beta'^2+\beta^2)\,dt\le K^2\int_{-H}^{H}R^2\cosh2t\,dt=K^2R^2\sinh 2H=2K^2\tanh H .
+\end{equation}
+Let $\beta_*(t)=-\alpha\sinh t/\sinh H$, which has the same boundary values and satisfies $\beta_*''=\beta_*$. For
+$d=\beta-\beta_*$, which vanishes at $\pm H$, integration by parts gives $\int(\beta_*'d'+\beta_*d)=0$, so
+\[
+\int_{-H}^{H}(\beta'^2+\beta^2)=\int_{-H}^{H}(\beta_*'^2+\beta_*^2)+\int_{-H}^{H}(d'^2+d^2)
+\ge\frac{\alpha^2}{\sinh^2H}\int_{-H}^{H}\cosh 2t\,dt=2\alpha^2\coth H .
+\]
+With~\eqref{eq:energy} this gives $K^2\tanh H\ge\alpha^2\coth H$, that is, $K\ge\alpha\coth H=\alpha\coth\pi$.
+\end{proof}
+
+Proposition~\ref{prop:lower} and Lemma~\ref{lem:spiralF} complete the proof of Theorem~\ref{thm:main}.
+
+\begin{remark}\label{rem:equality}
+Along the loop the minimiser has $|\frac d{dt}(\beta_*\hat\omega)|/|\gamma'|=\alpha\coth H$ at every $t$, and
+$|\beta_*(t)|\le R\cosh t$ because $\alpha\tanh|t|\le\tanh H$; so on the loop the bound is attained by a selection
+moving at constant ratio. The same integration by parts shows that a selection with constant $K$ close to
+$\alpha\coth\pi$ stays close to $\beta_*\hat\omega$: at an interior time $t_0$ the energy of $d$ with prescribed
+value $d(t_0)$ is at least $d(t_0)^2(\coth(t_0+H)+\coth(H-t_0))\ge 2\coth H\,d(t_0)^2$, so
+$2\coth H\,d(t_0)^2\le 2K^2\tanh H-2\alpha^2\coth H$.
+\end{remark}
+
+\section{Remarks}\label{sec:remarks}
+
+We end with the role of the metric, the origin of the constant, a numerical check of both bounds and an
+open question.
+
+\subsection*{The metric}
+The hypothesis uses the Hausdorff distance. For centred segments one also has the distance
+$\delta(w,w')=\min\{|w-w'|,|w+w'|\}$ between the endpoint pairs $\{\pm w\}$ and $\{\pm w'\}$. It bounds $\dH$ from
+above (proof of Lemma~\ref{lem:spiralF}) and can be strictly larger: for orthogonal unit vectors $w,w'$ it equals
+$\sqrt2$, while $\dH=1$. Almgren's distance between the unordered pairs $[\![w]\!]+[\![-w]\!]$ and
+$[\![w']\!]+[\![-w']\!]$ is $\sqrt2\,\delta(w,w')$ in the normalisation of~\cite{DeLellisSpadaro2011}. The upper
+bound of Theorem~\ref{thm:main} uses only the Hausdorff hypothesis. The map of Section~\ref{sec:lower} is also
+$1$-Lipschitz for $\delta$: the distance $\delta$ is the quotient of the Euclidean metric by $w\mapsto-w$, so it
+satisfies the triangle inequality, and the proof of Lemma~\ref{lem:spiralF} bounds $\delta$ at every step. So the
+factor $\coth\pi$ is sharp whether the hypothesis is stated with $\dH$ or with $\delta$.
+
+The value $\coth\pi$ is fixed by the equation $\artanh(1/k)=\pi$: the scalar $h$ of Section~\ref{sec:transport}
+lives in $(-\artanh(1/k),\artanh(1/k)]$, and the spherical image of a reversing loop must have length at least
+$2\pi$. If the segments are allowed to have different midpoints, the factor $\coth\pi$ is still a lower
+bound, since centred segments are a special case; we do not know the sharp factor in that case.
+
+\subsection*{Numerical check}
+The script \texttt{check\_spiral.py} samples pairs of points of the disk at scales from $1$ down to $10^{-4}$; the
+ratio of the upper bound $\min\{|w-w'|,|w+w'|\}$ for $\dH(F(x),F(y))$ to $|x-y|$ never exceeds $1+10^{-9}$. It
+also minimises the discretised energy on the loop of Section~\ref{sec:lower} and recovers $\alpha\coth\pi$ to six
+digits for $\alpha=1,\,1/2,\,1/5$. The script \texttt{check\_transport.py} integrates~\eqref{eq:ode} along the
+loop of Section~\ref{sec:lower} with $a(x)=|x|$: for $k=\coth\pi$ the quantity $tk/a$ ends at $-1$ to ten digits, so
+the lower barrier is reached at the end of the loop; for $k=0.999\coth\pi$ it ends at $-0.9978$ and the barrier is
+not reached; for $k=1.001\coth\pi$ the barrier is reached after $0.89$ of the length.
+On $300$ random closed curves winding once around a zero, with $a$ a multiple $c\in[0.3,1]$ of the distance to it,
+the barrier is reached each time, at most $0.74$ of the way along.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI) proposed Theorem~\ref{thm:main}, the transport of Section~\ref{sec:transport} and the loop of
+Section~\ref{sec:lower}. Claude Opus~5.5 (Anthropic) checked these arguments, wrote the proofs in the form given here,
+the supplementary scripts and the text. The author directed the work and is responsible for its content.
+
+Selections of maps of one real variable are due to Chistyakov~\cite{Chistyakov1998}, and the metric selections, with
+the same constant and through every point of the graph, are described by Baier and Farkhi~\cite{BaierFarkhi2013}. The
+finiteness principle for Lipschitz selections is due to Fefferman and Shvartsman~\cite{FeffermanShvartsman2018}, and
+the criteria for values in the plane to Shvartsman~\cite{Shvartsman2023}. These results are due to them.
+
+\section*{Data availability}
+The scripts \texttt{check\_spiral.py} and \texttt{check\_transport.py}, which use Python and NumPy, and their outputs
+are in the repository
+\begin{center}
+\small\url{https://github.com/yspennstate/sharp-lipschitz-selections-centred-segments/tree/v1.0}
+\end{center}
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and the place where it is defined. Letters used only inside one proof
+($I_P$, $Q$, $J$, $\bar B$, $u$ in Proposition~\ref{prop:helly}; $C$ in Lemma~\ref{lem:zero}; $\lambda$, $c$,
+$n_0$, $n_1$, $\beta_0$, $\beta_1$ in Lemma~\ref{lem:hemisphere}; $w,w'$ in Lemma~\ref{lem:spiralF}; $K$, $d$, $t_0$ in
+Proposition~\ref{prop:lower} and Remark~\ref{rem:equality}) are defined there and not listed.
+
+\smallskip
+\begin{tabular}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+Symbol & Meaning (where defined)\\ \midrule
+$D$, $E$ & the convex domain and the Euclidean space containing it (Section~\ref{sec:intro})\\
+$V$ & the Euclidean space containing the segments (Section~\ref{sec:intro})\\
+$F$, $m$, $v(x)$ & a centred segment map, its midpoint, a half-length vector (equation~\eqref{eq:centred})\\
+$a(x)$ & the half-length $|v(x)|$ of $F(x)$ (Section~\ref{sec:intro})\\
+$\dH$, $\sigma_A$ & Hausdorff distance and support function (Sections~\ref{sec:intro}, \ref{sec:endpoints})\\
+$[\![w]\!]$, $\zeta$ & the Dirac mass at $w$ in an unordered pair; a square root of $z$ (Section~\ref{sec:intro})\\
+$\delta$ & the distance $\min\{|w-w'|,|w+w'|\}$ between pairs $\pm w$, $\pm w'$ (Section~\ref{sec:remarks})\\
+$L$, $\Lip$ & Lipschitz constant of $F$; Lipschitz constant of a map (Section~\ref{sec:intro})\\
+$p$, $b$, $\alpha$ & the base point, the prescribed value and its ratio $|b-m|/a(p)$ (Section~\ref{sec:intro})\\
+$S$ & a selection (Section~\ref{sec:intro})\\
+$D^+$ & the set where $a>0$ (Section~\ref{sec:endpoints})\\
+$v(s)$, $u(s)$ & a continued endpoint and its direction (Lemma~\ref{lem:speed}, Proposition~\ref{prop:transport})\\
+$k$ & a speed bound; $k=\coth\pi$ in Section~\ref{sec:transport} (Section~\ref{sec:walks})\\
+$G(x)$ & the common interval of a family of walks (Proposition~\ref{prop:helly})\\
+$\Gamma$, $x(s)$, $\ell$ & a closed polygon at $p$, its arclength parametrisation and length (Section~\ref{sec:walks})\\
+$y(s)$ & a transport around $\Gamma$ (Corollary~\ref{cor:transport})\\
+$z$, $r$, $n$ & a zero of $a$ in $\conv\Gamma$, the distance to it, the direction to it (Lemma~\ref{lem:zero})\\
+$t$, $h$, $P$, $H$ & the transport variable, $\artanh(t/a)$, $at$, and $\artanh(1/k)=\pi$ (Proposition~\ref{prop:transport})\\
+$W$, $q$ & $P/r^2$ and $r'/r$ (equation~\eqref{eq:identity})\\
+$R$, $u_\theta$, $e$ & $1/\cosh\pi$, the unit vector at angle $\theta$, and $u_0$ (Section~\ref{sec:lower})\\
+$\varphi$, $\omega$, $M$ & the folded angle, $u_{\varphi(\theta)}$, the reflection $(\xi,\eta)\mapsto(-\xi,\eta)$ (Section~\ref{sec:lower})\\
+$\gamma$, $\hat\omega$, $\beta$, $\beta_*$ & the extremal loop, the lifted direction, the scalar selection and its minimiser (Proposition~\ref{prop:lower})\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{9}
+
+\bibitem{BaierFarkhi2013}
+R.~Baier and E.~Farkhi, \emph{Regularity of set-valued maps and their selections through set differences.
+Part 1: Lipschitz continuity}, Serdica Math.\ J.\ \textbf{39} (2013), no.~3--4, 365--390.
+
+\bibitem{Chistyakov1998}
+V.~V.~Chistyakov, \emph{On the theory of set-valued maps of bounded variation of one real variable}, Sb.\
+Math.\ \textbf{189} (1998), no.~5, 797--819.
+
+\bibitem{DeLellisSpadaro2011}
+C.~De Lellis and E.~Spadaro, \emph{Q-valued functions revisited}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{211} (2011),
+no.~991, \url{https://doi.org/10.1090/S0065-9266-10-00607-1}; arXiv:0803.0060.
+
+\bibitem{Fenchel1929}
+W.~Fenchel, \emph{\"Uber Kr\"ummung und Windung geschlossener Raumkurven}, Math.\ Ann.\ \textbf{101} (1929),
+238--252, \url{https://doi.org/10.1007/BF01454836}.
+
+\bibitem{FeffermanShvartsman2018}
+C.~Fefferman and P.~Shvartsman, \emph{Sharp finiteness principles for Lipschitz selections}, Geom.\ Funct.\
+Anal.\ \textbf{28} (2018), no.~6, 1641--1705; arXiv:1801.00325, long version arXiv:1708.00811.
+
+\bibitem{FourRays}
+Y.~Shmalo, \emph{Lipschitz selections through a prescribed value on a star of four planar rays}, 2026,
+\url{https://doi.org/10.5281/zenodo.24663810}.
+
+\bibitem{IlterDuruKoca2026}
+S.~\.{I}lter, H.~Duru and S.~Koca, \emph{Selections of set-valued maps under Stieltjes clocks: regularity,
+variation, and atomic structure}, preprint (2026), arXiv:2609.22373.
+
+\bibitem{Shvartsman2002}
+P.~Shvartsman, \emph{Lipschitz selections of set-valued mappings and Helly's theorem}, J.\ Geom.\ Anal.\
+\textbf{12} (2002), no.~2, 289--324.
+
+\bibitem{Shvartsman2023}
+P.~Shvartsman, \emph{Existence criteria for Lipschitz selections of set-valued mappings in $\R^2$},
+preprint (2023), arXiv:2306.14042.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}

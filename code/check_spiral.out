@@ -1,0 +1,8 @@
+max d_H(F(x),F(y))/|x-y| = 1.0000000006059244
+alpha=1.0 n=2000: sqrt(Eout/Ein)=1.003742880912 target 1.003741873197  max local ratio 1.003742069  fibre excess 0.00e+00
+alpha=1.0 n=8000: sqrt(Eout/Ein)=1.003741936179 target 1.003741873197  max local ratio 1.003741885  fibre excess 0.00e+00
+alpha=0.5 n=2000: sqrt(Eout/Ein)=0.501871440456 target 0.501870936599  max local ratio 0.501871034  fibre excess -7.46e-02
+alpha=0.5 n=8000: sqrt(Eout/Ein)=0.501870968090 target 0.501870936599  max local ratio 0.501870943  fibre excess -7.46e-02
+alpha=0.2 n=2000: sqrt(Eout/Ein)=0.200748576182 target 0.200748374639  max local ratio 0.200748414  fibre excess -8.45e-02
+alpha=0.2 n=8000: sqrt(Eout/Ein)=0.200748387236 target 0.200748374639  max local ratio 0.200748377  fibre excess -8.45e-02
+coth(pi) = 1.0037418731973213  1/(1-e^-pi) = 1.0451657053636842
