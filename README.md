@@ -1,5 +1,7 @@
 # The sharp Lipschitz constant for selections through a prescribed point of centred segments
 
+Zenodo: [doi:10.5281/zenodo.24708270](https://doi.org/10.5281/zenodo.24708270) (all versions).
+
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
 
 Let F be an L-Lipschitz map, for the Hausdorff distance, from a convex subset of a Euclidean space to segments that
