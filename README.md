@@ -1,5 +1,7 @@
 # The sharp Lipschitz constant for selections through a prescribed point of centred segments
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24708270](https://doi.org/10.5281/zenodo.24708270) (all versions).
 
 Yitzchak Shmalo, Einstein Institute of Mathematics, The Hebrew University of Jerusalem.
